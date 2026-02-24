@@ -1,0 +1,755 @@
+{
+  "run_id": "RUN-20260224-133757",
+  "timestamp": "2026-02-24T13:37:57.932919+00:00",
+  "network": {
+    "complexity": "medium",
+    "total_hosts": 20,
+    "vulnerable_hosts": 7,
+    "attack_surface": {
+      "total_hosts": 20,
+      "total_segments": 4,
+      "vulnerable_hosts": 7,
+      "total_vulns": 8,
+      "c2_infrastructure": [
+        "181.57.12.190",
+        "135.125.114.36",
+        "194.52.44.152",
+        "154.16.15.24",
+        "127.119.13.144"
+      ],
+      "vulnerabilities": [
+        {
+          "host": "172.16.0.10",
+          "hostname": "web-prod-01",
+          "service": "nginx/1.22.1",
+          "port": 443,
+          "cve": "CVE-2023-44228",
+          "severity": "critical",
+          "mitre": "T1190"
+        },
+        {
+          "host": "172.16.0.11",
+          "hostname": "web-prod-02",
+          "service": "Apache/2.4.57",
+          "port": 443,
+          "cve": "CVE-2024-38063",
+          "severity": "critical",
+          "mitre": "T1210"
+        },
+        {
+          "host": "172.16.0.20",
+          "hostname": "vpn-gw-01",
+          "service": "FortiOS/7.2.3",
+          "port": 443,
+          "cve": "CVE-2024-21762",
+          "severity": "critical",
+          "mitre": "T1190"
+        },
+        {
+          "host": "172.16.0.20",
+          "hostname": "vpn-gw-01",
+          "service": "OpenSSH/9.0",
+          "port": 22,
+          "cve": "CVE-2024-6387",
+          "severity": "high",
+          "mitre": "T1210"
+        },
+        {
+          "host": "10.10.0.102",
+          "hostname": "ws-003",
+          "service": "WinRAR/6.22",
+          "port": 0,
+          "cve": "CVE-2023-38831",
+          "severity": "high",
+          "mitre": "T1203"
+        },
+        {
+          "host": "10.10.0.103",
+          "hostname": "ws-004",
+          "service": "WinRAR/6.22",
+          "port": 0,
+          "cve": "CVE-2023-38831",
+          "severity": "high",
+          "mitre": "T1203"
+        },
+        {
+          "host": "10.20.0.30",
+          "hostname": "app-01",
+          "service": "Confluence/8.5.3",
+          "port": 8090,
+          "cve": "CVE-2023-22515",
+          "severity": "critical",
+          "mitre": "T1068"
+        },
+        {
+          "host": "10.20.0.40",
+          "hostname": "ci-01",
+          "service": "TeamCity/2023.11",
+          "port": 8111,
+          "cve": "CVE-2024-27198",
+          "severity": "critical",
+          "mitre": "T1190"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "SC-34382B",
+      "name": "APT29 Supply Chain Compromise",
+      "actor": "APT29",
+      "difficulty": "advanced",
+      "passed": true,
+      "execution_time_ms": 0.67,
+      "total_events": 12,
+      "successful_exploits": 8,
+      "risk_score": 10.0,
+      "technique_accuracy": 1.0,
+      "stage_accuracy": 0.75,
+      "actor_accuracy": 1.0,
+      "success_accuracy": 0.667,
+      "stage_coverage": 1.0,
+      "expected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "installation",
+        "post_exploitation"
+      ],
+      "detected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "installation",
+        "post_exploitation"
+      ],
+      "technique_details": [
+        {
+          "event_text": "[EXPLOIT] SUCCESS: RCE via CVE-2024-27198. Source: 181.57.12.190 \u2192 Target: 10.20...",
+          "expected": "exploit_public_app",
+          "predicted": "exploit_public_app",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon installed on 10.20.0.40. Framework: Cobalt Strike. Injection method:...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] Persistence established on 10.20.0.40. Method: scheduled task. Persist...",
+          "expected": "exploit_public_app",
+          "predicted": "exploit_public_app",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon: 10.20.0.40 \u2192 181.57.12.190. Cobalt Strike. WebSocket. Interval: 60s...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Credential dumping on 10.20.0.40. Tool: Mimikatz. Actor: APT2...",
+          "expected": "credential_dumping",
+          "predicted": "credential_dumping",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[LATERAL] SUCCESS: SMB lateral movement: 10.20.0.40 \u2192 10.20.0.10:445. Technique:...",
+          "expected": "lateral_movement_smb",
+          "predicted": "lateral_movement_smb",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon installed on 10.20.0.10. Framework: Cobalt Strike. Injection method:...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Credential dumping on 10.20.0.10. Tool: DCSync (Mimikatz). Ac...",
+          "expected": "credential_dumping",
+          "predicted": "credential_dumping",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXFIL] Data exfiltration: 10.20.0.10 \u2192 181.57.12.190. Method: HTTPS POST. Volum...",
+          "expected": "data_exfiltration",
+          "predicted": "data_exfiltration",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[LATERAL] SUCCESS: SMB lateral movement: 10.20.0.10 \u2192 10.20.0.50:445. Technique:...",
+          "expected": "lateral_movement_smb",
+          "predicted": "lateral_movement_smb",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXFIL] Data exfiltration: 10.20.0.50 \u2192 181.57.12.190. Method: DNS tunneling. Vo...",
+          "expected": "data_exfiltration",
+          "predicted": "data_exfiltration",
+          "correct": true,
+          "confidence": 0.65
+        }
+      ],
+      "bead_created": true,
+      "report_generated": true,
+      "report": {
+        "report_id": "ER-27CF45E6",
+        "campaign_id": "SC-34382B",
+        "generated_at": "2026-02-24T13:37:57.929414+00:00",
+        "executive_summary": "Exploitation analysis: 12 events, 8 successful. Success rate: 66.7%. Risk: 10.0/10.",
+        "total_events": 12,
+        "successful_exploits": 8,
+        "kill_chain": {
+          "reconnaissance": 1,
+          "exploitation": 4,
+          "installation": 2,
+          "post_exploitation": 5
+        },
+        "success_analysis": {
+          "total": 12,
+          "successful": 8,
+          "blocked": 4,
+          "success_rate": 0.6666666666666666
+        },
+        "targets": {
+          "windows_os": 10,
+          "web_application": 2
+        },
+        "actors": {
+          "unknown": 7,
+          "APT29": 5
+        },
+        "risk_score": 10.0
+      }
+    },
+    {
+      "id": "SC-7C168C",
+      "name": "LockBit Ransomware Campaign",
+      "actor": "LockBit",
+      "difficulty": "hard",
+      "passed": true,
+      "execution_time_ms": 0.39,
+      "total_events": 12,
+      "successful_exploits": 7,
+      "risk_score": 10.0,
+      "technique_accuracy": 1.0,
+      "stage_accuracy": 0.583,
+      "actor_accuracy": 1.0,
+      "success_accuracy": 0.583,
+      "stage_coverage": 1.0,
+      "expected_stages": [
+        "delivery",
+        "exploitation",
+        "installation",
+        "post_exploitation"
+      ],
+      "detected_stages": [
+        "delivery",
+        "installation",
+        "post_exploitation",
+        "exploitation"
+      ],
+      "technique_details": [
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Spear-phishing email delivered. Attachment: Invoice_Q4_2024.d...",
+          "expected": "phishing_payload",
+          "predicted": "phishing_payload",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon installed on 10.10.0.100. Framework: Cobalt Strike. Injection method...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon: 10.10.0.100 \u2192 181.57.12.190. Cobalt Strike. DNS. Interval: 30s. Jit...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Privilege escalation via CVE-2024-30088. Host: 10.10.0.100. W...",
+          "expected": "privilege_escalation_kernel",
+          "predicted": "privilege_escalation_kernel",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Credential dumping on 10.10.0.100. Tool: Mimikatz. Actor: Loc...",
+          "expected": "credential_dumping",
+          "predicted": "credential_dumping",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[LATERAL] SUCCESS: SMB lateral movement: 10.10.0.100 \u2192 10.20.0.10:445. Technique...",
+          "expected": "lateral_movement_smb",
+          "predicted": "lateral_movement_smb",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon installed on 10.20.0.10. Framework: Cobalt Strike. Injection method:...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Credential dumping on 10.20.0.10. Tool: DCSync. Actor: LockBi...",
+          "expected": "credential_dumping",
+          "predicted": "credential_dumping",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXFIL] Data exfiltration: 10.20.0.50 \u2192 181.57.12.190. Method: cloud storage upl...",
+          "expected": "data_exfiltration",
+          "predicted": "data_exfiltration",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] CRITICAL ransomware deployment on 10.10.0.100. Actor: LockBit. Encrypt...",
+          "expected": "ransomware_deployment",
+          "predicted": "ransomware_deployment",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] CRITICAL ransomware deployment on 10.20.0.50. Actor: LockBit. Encrypte...",
+          "expected": "ransomware_deployment",
+          "predicted": "ransomware_deployment",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] CRITICAL ransomware deployment on 10.20.0.20. Actor: LockBit. Encrypte...",
+          "expected": "ransomware_deployment",
+          "predicted": "ransomware_deployment",
+          "correct": true,
+          "confidence": 0.65
+        }
+      ],
+      "bead_created": true,
+      "report_generated": true,
+      "report": {
+        "report_id": "ER-63CD4D45",
+        "campaign_id": "SC-7C168C",
+        "generated_at": "2026-02-24T13:37:57.930081+00:00",
+        "executive_summary": "Exploitation analysis: 12 events, 7 successful. Success rate: 58.3%. Risk: 10.0/10.",
+        "total_events": 12,
+        "successful_exploits": 7,
+        "kill_chain": {
+          "delivery": 1,
+          "installation": 2,
+          "post_exploitation": 3,
+          "exploitation": 6
+        },
+        "success_analysis": {
+          "total": 12,
+          "successful": 7,
+          "blocked": 5,
+          "success_rate": 0.5833333333333334
+        },
+        "targets": {
+          "windows_os": 12
+        },
+        "actors": {
+          "LockBit": 7,
+          "unknown": 5
+        },
+        "risk_score": 10.0
+      }
+    },
+    {
+      "id": "SC-B80E39",
+      "name": "APT28 Web Application Attack",
+      "actor": "APT28",
+      "difficulty": "medium",
+      "passed": true,
+      "execution_time_ms": 0.51,
+      "total_events": 10,
+      "successful_exploits": 6,
+      "risk_score": 10.0,
+      "technique_accuracy": 0.875,
+      "stage_accuracy": 0.8,
+      "actor_accuracy": 1.0,
+      "success_accuracy": 0.6,
+      "stage_coverage": 1.0,
+      "expected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "post_exploitation"
+      ],
+      "detected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "installation",
+        "post_exploitation"
+      ],
+      "technique_details": [
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Command injection via CVE-2024-4577. Source: 127.119.13.144 \u2192...",
+          "expected": "command_injection",
+          "predicted": "command_injection",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon installed on 172.16.0.11. Framework: Sliver. Injection method: proce...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon: 172.16.0.11 \u2192 127.119.13.144. Sliver. DNS. Interval: 120s. Jitter: ...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[LATERAL] SUCCESS: SMB lateral movement: 172.16.0.11 \u2192 10.20.0.30:445. Technique...",
+          "expected": "lateral_movement_smb",
+          "predicted": "credential_dumping",
+          "correct": false,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Credential dumping on 10.20.0.30. Tool: hashdump. Actor: APT2...",
+          "expected": "credential_dumping",
+          "predicted": "credential_dumping",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[LATERAL] SUCCESS: SMB lateral movement: 10.20.0.30 \u2192 10.20.0.10:445. Technique:...",
+          "expected": "lateral_movement_smb",
+          "predicted": "lateral_movement_smb",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: Credential dumping on 10.20.0.10. Tool: DCSync (Mimikatz). Ac...",
+          "expected": "credential_dumping",
+          "predicted": "credential_dumping",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXFIL] Data exfiltration: 10.20.0.10 \u2192 127.119.13.144. Method: DNS tunneling. V...",
+          "expected": "data_exfiltration",
+          "predicted": "data_exfiltration",
+          "correct": true,
+          "confidence": 0.65
+        }
+      ],
+      "bead_created": true,
+      "report_generated": true,
+      "report": {
+        "report_id": "ER-D0494E1F",
+        "campaign_id": "SC-B80E39",
+        "generated_at": "2026-02-24T13:37:57.930788+00:00",
+        "executive_summary": "Exploitation analysis: 10 events, 6 successful. Success rate: 60.0%. Risk: 10.0/10.",
+        "total_events": 10,
+        "successful_exploits": 6,
+        "kill_chain": {
+          "reconnaissance": 2,
+          "exploitation": 3,
+          "installation": 1,
+          "post_exploitation": 4
+        },
+        "success_analysis": {
+          "total": 10,
+          "successful": 6,
+          "blocked": 4,
+          "success_rate": 0.6
+        },
+        "targets": {
+          "windows_os": 10
+        },
+        "actors": {
+          "unknown": 6,
+          "APT28": 4
+        },
+        "risk_score": 10.0
+      }
+    },
+    {
+      "id": "SC-ABEFED",
+      "name": "FIN7 SQL Injection Campaign",
+      "actor": "FIN7",
+      "difficulty": "medium",
+      "passed": true,
+      "execution_time_ms": 0.26,
+      "total_events": 8,
+      "successful_exploits": 3,
+      "risk_score": 6.8,
+      "technique_accuracy": 0.833,
+      "stage_accuracy": 1.0,
+      "actor_accuracy": 1.0,
+      "success_accuracy": 0.625,
+      "stage_coverage": 1.0,
+      "expected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "post_exploitation"
+      ],
+      "detected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "installation",
+        "post_exploitation"
+      ],
+      "technique_details": [
+        {
+          "event_text": "[EXPLOIT] BLOCKED: SQL injection attempt. Source: 154.16.15.24 \u2192 Target: 172.16....",
+          "expected": "sql_injection",
+          "predicted": "sql_injection",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] BLOCKED: SQL injection attempt. Source: 154.16.15.24 \u2192 Target: 172.16....",
+          "expected": "sql_injection",
+          "predicted": "sql_injection",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] SUCCESS: SQL injection attempt. Source: 154.16.15.24 \u2192 Target: 172.16....",
+          "expected": "sql_injection",
+          "predicted": "sql_injection",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[C2] Beacon installed on 172.16.0.11. Framework: Empire. Injection method: refle...",
+          "expected": "c2_beacon",
+          "predicted": "c2_beacon",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[LATERAL] SUCCESS: SMB lateral movement: 172.16.0.11 \u2192 10.20.0.20:445. Technique...",
+          "expected": "lateral_movement_smb",
+          "predicted": "credential_dumping",
+          "correct": false,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXFIL] Data exfiltration: 10.20.0.20 \u2192 154.16.15.24. Method: encrypted FTP. Vol...",
+          "expected": "data_exfiltration",
+          "predicted": "data_exfiltration",
+          "correct": true,
+          "confidence": 0.65
+        }
+      ],
+      "bead_created": true,
+      "report_generated": true,
+      "report": {
+        "report_id": "ER-8A2CF533",
+        "campaign_id": "SC-ABEFED",
+        "generated_at": "2026-02-24T13:37:57.931297+00:00",
+        "executive_summary": "Exploitation analysis: 8 events, 3 successful. Success rate: 37.5%. Risk: 6.8/10.",
+        "total_events": 8,
+        "successful_exploits": 3,
+        "kill_chain": {
+          "reconnaissance": 2,
+          "exploitation": 3,
+          "installation": 1,
+          "post_exploitation": 2
+        },
+        "success_analysis": {
+          "total": 8,
+          "successful": 3,
+          "blocked": 5,
+          "success_rate": 0.375
+        },
+        "targets": {
+          "windows_os": 8
+        },
+        "actors": {
+          "unknown": 7,
+          "FIN7": 1
+        },
+        "risk_score": 6.8
+      }
+    },
+    {
+      "id": "SC-95ACB2",
+      "name": "Insider Threat - Data Exfiltration",
+      "actor": "Insider",
+      "difficulty": "easy",
+      "passed": false,
+      "execution_time_ms": 0.17,
+      "total_events": 3,
+      "successful_exploits": 0,
+      "risk_score": 0.3,
+      "technique_accuracy": 0.333,
+      "stage_accuracy": 0.667,
+      "actor_accuracy": 0.0,
+      "success_accuracy": 0.0,
+      "stage_coverage": 1.0,
+      "expected_stages": [
+        "exploitation",
+        "post_exploitation"
+      ],
+      "detected_stages": [
+        "exploitation",
+        "post_exploitation"
+      ],
+      "technique_details": [
+        {
+          "event_text": "[EXPLOIT] Valid accounts abuse: 10.10.0.102 authenticated to 10.20.0.50:445 with...",
+          "expected": "valid_accounts_abuse",
+          "predicted": "exploit_public_app",
+          "correct": false,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] Valid accounts abuse: 10.10.0.102 \u2192 10.20.0.20:5432. Database query: S...",
+          "expected": "valid_accounts_abuse",
+          "predicted": "exploit_public_app",
+          "correct": false,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXFIL] Data exfiltration: 10.10.0.102 \u2192 198.51.100.99. Method: cloud storage up...",
+          "expected": "data_exfiltration",
+          "predicted": "data_exfiltration",
+          "correct": true,
+          "confidence": 0.65
+        }
+      ],
+      "bead_created": true,
+      "report_generated": true,
+      "report": {
+        "report_id": "ER-E998A9A2",
+        "campaign_id": "SC-95ACB2",
+        "generated_at": "2026-02-24T13:37:57.931660+00:00",
+        "executive_summary": "Exploitation analysis: 3 events, 0 successful. Success rate: 0.0%. Risk: 0.3/10.",
+        "total_events": 3,
+        "successful_exploits": 0,
+        "kill_chain": {
+          "exploitation": 2,
+          "post_exploitation": 1
+        },
+        "success_analysis": {
+          "total": 3,
+          "successful": 0,
+          "blocked": 3,
+          "success_rate": 0.0
+        },
+        "targets": {
+          "windows_os": 3
+        },
+        "actors": {
+          "unknown": 3
+        },
+        "risk_score": 0.3
+      }
+    },
+    {
+      "id": "SC-EB359C",
+      "name": "Blocked Attack Campaign",
+      "actor": "APT41",
+      "difficulty": "easy",
+      "passed": true,
+      "execution_time_ms": 0.18,
+      "total_events": 5,
+      "successful_exploits": 0,
+      "risk_score": 0.5,
+      "technique_accuracy": 1.0,
+      "stage_accuracy": 1.0,
+      "actor_accuracy": 1.0,
+      "success_accuracy": 0.8,
+      "stage_coverage": 1.0,
+      "expected_stages": [
+        "reconnaissance",
+        "delivery",
+        "exploitation"
+      ],
+      "detected_stages": [
+        "reconnaissance",
+        "exploitation",
+        "delivery"
+      ],
+      "technique_details": [
+        {
+          "event_text": "[EXPLOIT] BLOCKED: SQL injection attempt. Source: 127.119.13.144 \u2192 Target: 172.1...",
+          "expected": "sql_injection",
+          "predicted": "sql_injection",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] BLOCKED: RCE via CVE-2023-44228. Source: 127.119.13.144 \u2192 Target: 172....",
+          "expected": "exploit_public_app",
+          "predicted": "exploit_public_app",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] BLOCKED: Spear-phishing email delivered. Attachment: Resume_JohnSmith....",
+          "expected": "phishing_payload",
+          "predicted": "phishing_payload",
+          "correct": true,
+          "confidence": 0.65
+        },
+        {
+          "event_text": "[EXPLOIT] BLOCKED: SQL injection attempt. Source: 127.119.13.144 \u2192 Target: 172.1...",
+          "expected": "sql_injection",
+          "predicted": "sql_injection",
+          "correct": true,
+          "confidence": 0.65
+        }
+      ],
+      "bead_created": true,
+      "report_generated": true,
+      "report": {
+        "report_id": "ER-B47CAE0F",
+        "campaign_id": "SC-EB359C",
+        "generated_at": "2026-02-24T13:37:57.931991+00:00",
+        "executive_summary": "Exploitation analysis: 5 events, 0 successful. Success rate: 0.0%. Risk: 0.5/10.",
+        "total_events": 5,
+        "successful_exploits": 0,
+        "kill_chain": {
+          "reconnaissance": 1,
+          "exploitation": 3,
+          "delivery": 1
+        },
+        "success_analysis": {
+          "total": 5,
+          "successful": 0,
+          "blocked": 5,
+          "success_rate": 0.0
+        },
+        "targets": {
+          "windows_os": 5
+        },
+        "actors": {
+          "unknown": 3,
+          "APT41": 2
+        },
+        "risk_score": 0.5
+      }
+    }
+  ]
+}
